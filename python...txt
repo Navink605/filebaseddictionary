@@ -1,0 +1,69 @@
+
+FILE_NAME = "dictionary.txt"
+
+
+def add_word():
+    word = input("Enter word: ").strip()
+    meaning = input("Enter meaning: ").strip()
+    
+    with open(FILE_NAME, "a") as file:
+        file.write(word + ":" + meaning + "\n")
+    
+    print("Word added successfully!\n")
+
+
+
+def search_word():
+    word = input("Enter word to search: ").strip()
+    found = False
+
+    try:
+        with open(FILE_NAME, "r") as file:
+            for line in file:
+                w, m = line.strip().split(":", 1)
+                if w.lower() == word.lower():
+                    print(f"Meaning of '{word}': {m}\n")
+                    found = True
+                    break
+
+        if not found:
+            print("Word not found!\n")
+
+    except FileNotFoundError:
+        print("Dictionary file not found!\n")
+
+
+
+def display_all():
+    try:
+        with open(FILE_NAME, "r") as file:
+            print("\nDictionary Contents:")
+            for line in file:
+                word, meaning = line.strip().split(":", 1)
+                print(f"{word} : {meaning}")
+            print()
+
+    except FileNotFoundError:
+        print("No dictionary file found!\n")
+
+
+
+while True:
+    print("1. Add Word")
+    print("2. Search Word")
+    print("3. Display All")
+    print("4. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        add_word()
+    elif choice == "2":
+        search_word()
+    elif choice == "3":
+        display_all()
+    elif choice == "4":
+        print("Exiting program...")
+        break
+    else:
+        print("Invalid choice! Try again.\n")
